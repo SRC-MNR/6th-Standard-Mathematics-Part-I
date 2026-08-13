@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=1200, initial-scale=1.0">
+<title>6th Standard Mathematics Question Paper Generator</title>
+<style>
+*{box-sizing:border-box}
+body{font-family:Arial,sans-serif;background:linear-gradient(135deg,#eef3f8,#e8eef7);margin:0;padding:20px;color:#222}
+.container{max-width:950px;margin:auto}
+h1{text-align:center;color:#183b69}
+.subtitle{text-align:center;color:#555;margin-bottom:8px}
+.panel{background:#fff;margin:18px 0;padding:20px 25px;border-radius:12px;box-shadow:0 4px 15px #0001;border-left:6px solid #183b69}
+.green{border-left-color:#2e7d32}
+.orange{border-left-color:#f57c00}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+label{font-weight:bold;display:block;margin-bottom:5px}
+input,select{width:100%;padding:9px;border:1px solid #bbb;border-radius:8px;font-size:15px}
+.pill-row{display:flex;gap:12px;flex-wrap:wrap}
+.pill{padding:10px 18px;border:2px solid #ccd8e5;border-radius:24px;cursor:pointer}
+.pill input{width:auto}
+.pill.selected{background:#f57c00;color:#fff}
+button{background:#183b69;color:#fff;border:0;padding:12px 22px;border-radius:24px;cursor:pointer;margin:5px;font-weight:bold}
+.secondary{background:#607d9e}
+.reset{background:#b33}
+.answerBtn{background:#16865b}
+.btnrow{text-align:center;margin:18px}
+#paper{background:#fff;padding:15mm;width:210mm;min-height:297mm;margin:auto;box-shadow:0 2px 14px #0002;border:2px solid #222;line-height:1.6}
+.school-name{text-align:center;font-size:22px;font-weight:bold}
+.subject-line{text-align:center}
+.test-title{text-align:center;font-size:17px;font-weight:bold;margin:5px}
+.meta-row{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:14px 0}
+.section-title{font-weight:bold;background:#eef2f8;padding:7px 10px;border-left:4px solid #183b69;margin-top:18px}
+ol{padding-left:25px}
+li{margin-bottom:10px}
+.qmark{color:#a33;font-weight:bold;font-size:13px}
+.marks-formula-box{text-align:center;font-weight:bold;margin-top:16px;padding:9px;border:2px dashed #183b69;background:#f4f8ff}
+.pdf-footer{text-align:center;border-top:1px solid #ccc;margin-top:28px;padding-top:6px;font-size:12px}
+#answerSection{display:none;page-break-before:always}
+.answer-title{text-align:center;color:#16865b;font-size:19px;font-weight:bold}
+
+@media print{
+  body{background:#fff;padding:0}
+  .no-print{display:none!important}
+  #paper{width:100%;box-shadow:none;border:2px solid #000}
+  @page{size:A4;margin:10mm}
+  #answerSection.print-with-answers{display:block!important}
+}
+</style>
+</head>
+<body>
+<div class="container">
+<h1 class="no-print">6th Standard Mathematics Question Paper Generator</h1>
+<div class="subtitle no-print">6th Standard Mathematics – Part I | 2026-27</div>
+<div class="subtitle no-print" style="font-size:13px;color:#16865b">Questions and Answers in English</div>
+
+<div class="panel no-print">
+  <h2>1. School and Examination Details</h2>
+  <div class="grid">
+    <div><label>School Name</label><input id="schoolName"></div>
+    <div><label>Subject</label><input value="Mathematics"></div>
+    <div><label>Class</label><input value="6th Standard"></div>
+    <div><label>Academic Year</label><input id="year" value="2026-27"></div>
+    <div><label>Teacher Name</label><input id="teacher"></div>
+    <div><label>Date</label><input id="date" type="date"></div>
+  </div>
+</div>
+
+<div class="panel green no-print">
+  <h2>2. Select Chapter</h2>
+  <div class="grid">
+    <div><label>Chapter</label><select id="section"></select></div>
+    <div><label>Sub-Topic</label><select id="chapter"></select></div>
+  </div>
+</div>
+
+<div class="panel orange no-print">
+  <h2>3. Total Marks</h2>
+  <div class="pill-row">
+    <label class="pill"><input type="radio" name="marks" value="15"> 15 Marks</label>
+    <label class="pill selected"><input type="radio" name="marks" value="20" checked> 20 Marks</label>
+    <label class="pill"><input type="radio" name="marks" value="25"> 25 Marks</label>
+  </div>
+  <div class="btnrow">
+    <button onclick="generate()">Generate Question Paper</button>
+    <button class="secondary" onclick="shuffle()">Change Questions</button>
+    <button class="reset" onclick="resetAll()">Reset</button>
+  </div>
+</div>
+
+<!-- Blog Promotion Banner -->
+<div class="no-print" style="text-align:center;margin:15px 0;">
+  <a href="https://bilingualmediumschools.blogspot.com/2026/04/home-page.html"
+     target="_blank"
+     style="display:inline-block; background:#1565c0; color:#fff; text-decoration:none; padding:10px 18px; border-radius:8px; font-weight:bold; font-size:16px;">
+     ರಚನೆ: ಮನೋಹರ್ ಆರ್‌ ಕೆ.ಜಿ.ಎಫ್<br>
+    🌐 School Resource Centre – Click Here to Visit
+  </a>
+</div>
+
+</div>
+
+<div id="paper" style="display:none"></div>
+
+<div class="btnrow no-print" id="actions" style="display:none">
+  <button onclick="window.print()">Print A4</button>
+  <button class="secondary" onclick="addQuestion()">Add My Own Question</button>
+  <button class="answerBtn" onclick="toggleAnswers()">Answer Key</button>
+  <div><input id="includeAnswers" type="checkbox"> <label style="display:inline" for="includeAnswers">Include answers in print</label></div>
+</div>
+
+<script>
+const DATA = {
+  "Chapter 1 – Patterns in Mathematics": [
+    {
+      "no": 1,
+      "name": "Number Sequences and Visual Patterns",
+      "type": "Math",
+      "q1": [
+        {"q": "What is the branch of Mathematics that studies patterns in whole numbers called?", "a": "Number theory."},
+        {"q": "Write the next three numbers in the triangular number sequence: 1, 3, 6, 10, 15, 21, 28, ...", "a": "36, 45, 55."},
+        {"q": "What are the numbers like 1, 4, 9, 16, 25 called?", "a": "Square numbers or squares."},
+        {"q": "What is the next number in the hexagonal number sequence: 1, 7, 19, 37, ...?", "a": "61."}
+      ],
+      "q2": [
+        {"q": "How can triangular numbers be described visually?", "a": "They represent the number of dots that can be arranged perfectly in the shape of an equilateral triangle."},
+        {"q": "What happens when we start adding up consecutive odd numbers starting from 1 (e.g., 1 + 3 + 5 + ...)?", "a": "It always yields square numbers."}
+      ],
+      "q4": [
+        {"q": "Explain how visual representations and pictures help us understand number sequences like triangular numbers, squares, and cubes.", "a": "Visualising mathematical objects through dot grids and geometric arrangements allows us to see spatial patterns, understand geometric definitions, and geometrically prove algebraic relations like sums of odd numbers resulting in squares."}
+      ]
+    }
+  ],
+  "Chapter 2 – Lines and Angles": [
+    {
+      "no": 2,
+      "name": "Lines, Rays and Angle Measurements",
+      "type": "Math",
+      "q1": [
+        {"q": "How many end points does a line segment have?", "a": "Two end points."},
+        {"q": "What is a portion of a line that starts at one point and goes on endlessly in one direction called?", "a": "A ray."},
+        {"q": "What is the degree measure of a right angle?", "a": "90°."},
+        {"q": "What is the degree measure of a straight angle?", "a": "180°."}
+      ],
+      "q2": [
+        {"q": "What is the difference between a line and a line segment?", "a": "A line segment has two fixed end points and a definite length, whereas a line extends endlessly in both directions without end points."},
+        {"q": "How are acute angles and obtuse angles classified based on their measures?", "a": "Acute angles measure less than 90° (and greater than 0°), while obtuse angles measure greater than 90° and less than 180°."}
+      ],
+      "q4": [
+        {"q": "Describe how angles are measured using a protractor and explain the different types of angles based on their degree measures.", "a": "Angles are measured in degrees using a protractor, where a full turn is 360°. Angles are classified as acute (<90°), right (=90°), obtuse (>90° and <180°), straight (=180°), and reflex (>180° and <360°)."}
+      ]
+    }
+  ],
+  "Chapter 3 – Number Play": [
+    {
+      "no": 3,
+      "name": "Palindromes, Kaprekar Constant and Mental Math",
+      "type": "Math",
+      "q1": [
+        {"q": "What is a palindromic number?", "a": "A number that reads the same forwards and backwards."},
+        {"q": "What is the famous magic number discovered by D.R. Kaprekar for 4-digit numbers?", "a": "6174 (the Kaprekar constant)."},
+        {"q": "What is the sum of the digits in a number line sequence problem or mental math strategy called?", "a": "Estimation or summation."},
+        {"q": "What type of conjecture is one of the most famous unsolved problems involving even and odd number sequences dividing by 2 or multiplying by 3 and adding 1?", "a": "Collatz conjecture."}
+      ],
+      "q2": [
+        {"q": "How do you test if a reverse-and-add process creates a palindrome?", "a": "By taking a number, reversing its digits, adding the two numbers, and repeating until the digits read identically in reverse order."},
+        {"q": "Why is estimation useful in everyday situations?", "a": "Because exact counts are not always necessary, and quick approximations save time and effort."}
+      ],
+      "q4": [
+        {"q": "Explain Kaprekar's routine for 4-digit numbers and how it consistently leads to the constant 6174.", "a": "By taking any 4-digit number with at least two distinct digits, forming the largest and smallest possible numbers from those digits, and subtracting the smaller from the larger, the process repeatedly converges to 6174 in a few rounds."}
+      ]
+    }
+  ],
+  "Chapter 4 – Data Handling and Presentation": [
+    {
+      "no": 4,
+      "name": "Tally Marks, Pictographs and Bar Graphs",
+      "type": "Math",
+      "q1": [
+        {"q": "What are the marks used to record counts in groups of five called?", "a": "Tally marks."},
+        {"q": "What type of graph represents data through pictures or symbols of objects?", "a": "A pictograph."},
+        {"q": "What is a bar graph with vertical bars or columns often called?", "a": "A column graph."},
+        {"q": "What term refers to the number of times a particular data value occurs?", "a": "Frequency."}
+      ],
+      "q2": [
+        {"q": "Why do we use a scale or key in pictographs and bar graphs?", "a": "To represent large numerical frequencies using manageable symbols or unit lengths cleanly."},
+        {"q": "What is the advantage of using a bar graph over a table of numbers?", "a": "It allows us to quickly compare values, spot highest or lowest data points, and visualize trends at a glance."}
+      ],
+      "q4": [
+        {"q": "Describe the steps involved in constructing a bar graph from a given frequency table.", "a": "First, draw horizontal and vertical axes; choose a suitable scale for the frequencies; space out the categories equally along one axis; and draw bars of uniform width with heights proportional to their respective frequencies."}
+      ]
+    }
+  ],
+  "Chapter 5 – Prime Time": [
+    {
+      "no": 5,
+      "name": "Factors, Multiples, Primes and Divisibility Tests",
+      "type": "Math",
+      "q1": [
+        {"q": "What are numbers that have only two factors (1 and the number itself) called?", "a": "Prime numbers."},
+        {"q": "What is the number 1 classified as?", "a": "Neither prime nor composite."},
+        {"q": "What are two numbers called if they have no common factor other than 1?", "a": "Co-prime numbers."},
+        {"q": "What is the ancient Greek method for finding prime numbers up to 100 by crossing out multiples called?", "a": "The Sieve of Eratosthenes."}
+      ],
+      "q2": [
+        {"q": "What is prime factorisation?", "a": "Expressing a composite number as a product of prime numbers."},
+        {"q": "How can you test if a number is divisible by 5 without long division?", "a": "If its units digit is either '0' or '5', then the number is divisible by 5."}
+      ],
+      "q4": [
+        {"q": "Explain the concept of prime factorisation and how it can be used to check if two numbers are co-prime or if one number divides another.", "a": "Prime factorisation breaks a number down into unique prime components. Two numbers are co-prime if they share no common prime factors, and one number is divisible by another if the second number's prime factorisation is fully included in the first."}
+      ]
+    }
+  ]
+};
+
+const EXTRA_QUESTIONS = [
+  {"q": "What is the smallest prime number?", "a": "2."},
+  {"q": "Is 2 an even prime number?", "a": "Yes, 2 is the only even prime number."},
+  {"q": "What is the sum of angles in a straight line?", "a": "180°."},
+  {"q": "What do you call a graph that uses horizontal or vertical rectangular bars?", "a": "A bar graph."}
+];
+
+const section = document.getElementById('section');
+const chapter = document.getElementById('chapter');
+
+Object.keys(DATA).forEach(k => {
+  let o = document.createElement('option');
+  o.value = k;
+  o.textContent = k;
+  section.appendChild(o);
+});
+
+function fill() {
+  chapter.innerHTML = '';
+  if (DATA[section.value]) {
+    DATA[section.value].forEach((x, i) => {
+      let o = document.createElement('option');
+      o.value = i;
+      o.textContent = x.no + '. ' + x.name;
+      chapter.appendChild(o);
+    });
+  }
+}
+
+section.onchange = fill;
+fill();
+
+document.querySelectorAll('input[name=marks]').forEach(x => x.onchange = () => {
+  document.querySelectorAll('.pill').forEach(p => p.classList.remove('selected'));
+  x.parentElement.classList.add('selected');
+});
+
+let current = null, marks = 20, generated = {a: [], b: [], c: []};
+
+function pick(arr, n) {
+  let c = [...arr], o = [];
+  while (o.length < n && c.length) o.push(c.splice(Math.floor(Math.random() * c.length), 1)[0]);
+  return o;
+}
+
+function pool(k) {
+  return [...(current[k] || []), ...EXTRA_QUESTIONS];
+}
+
+function buildSet() {
+  let p = marks === 15 ? {a: 9, b: 3, c: 0} : marks === 20 ? {a: 10, b: 3, c: 1} : {a: 9, b: 4, c: 2};
+  generated.a = pick(pool('q1'), p.a);
+  generated.b = pick(pool('q2'), p.b);
+  generated.c = pick(pool('q4'), p.c);
+}
+
+function generate() {
+  current = DATA[section.value][+chapter.value];
+  marks = +document.querySelector('input[name=marks]:checked').value;
+  buildSet();
+  render();
+}
+
+function shuffle() {
+  if (!current) { generate(); return; }
+  buildSet();
+  render();
+}
+
+function qhtml(a, m) {
+  return a.map(x => '<li class="paper-question" data-mark="' + m + '" contenteditable="true">' + x.q + ' <span class="qmark">[' + m + ' Mark' + (m > 1 ? 's' : '') + ']</span></li>').join('');
+}
+
+function ahtml(a) {
+  return a.map(x => '<li><b>Question:</b> ' + x.q + '<br><b>Answer:</b> ' + x.a + '</li>').join('');
+}
+
+function render() {
+  let a = generated.a, b = generated.b, c = generated.c, total = a.length + b.length * 2 + c.length * 4, school = document.getElementById('schoolName').value || '____________________________ SCHOOL';
+  document.getElementById('paper').innerHTML = '<div class="school-name" contenteditable="true">' + school + '</div><div class="subject-line">Mathematics | 6th Standard | ' + document.getElementById('year').value + '</div><div class="test-title">' + current.no + '. ' + current.name + '</div><hr><div class="meta-row"><div><b>Teacher:</b> ' + (document.getElementById('teacher').value || '____________') + '</div><div><b>Date:</b> ' + (document.getElementById('date').value || '____________') + '</div><div><b>Total Marks:</b> ' + total + '</div><div><b>Time:</b> __________</div></div><hr><div class="marks-formula-box">Part A = 1 mark each | Part B = 2 marks each | Part C = 4 marks each</div><div class="section-title">Part A: Answer the following questions. (1 Mark each)</div><ol id="partA">' + qhtml(a, 1) + '</ol><div class="section-title">Part B: Answer the following questions. (2 Marks each)</div><ol id="partB">' + qhtml(b, 2) + '</ol><div class="section-title">Part C: Answer the following in detail. (4 Marks each)</div><ol id="partC">' + qhtml(c, 4) + '</ol><div class="marks-formula-box" id="totalBox">Total Marks = ' + total + '</div><div style="text-align:center;margin-top:20px;font-weight:bold">*** All The Best ***</div><div class="pdf-footer"><b>SCHOOL RESOURCE CENTER</b></div><div id="answerSection"><div class="answer-title">Answer Key</div><div class="section-title">Part A Answers</div><ol>' + ahtml(a) + '</ol><div class="section-title">Part B Answers</div><ol>' + ahtml(b) + '</ol><div class="section-title">Part C Answers</div><ol>' + ahtml(c) + '</ol></div>';
+  document.getElementById('paper').style.display = 'block';
+  document.getElementById('actions').style.display = 'block';
+}
+
+function updateTotal() {
+  let t = 0;
+  document.querySelectorAll('#paper .paper-question').forEach(x => t += Number(x.dataset.mark || 0));
+  document.getElementById('totalBox').textContent = 'Total Marks = ' + t;
+  document.querySelector('#paper .meta-row div:nth-child(3)').innerHTML = '<b>Total Marks:</b> ' + t;
+}
+
+function addQuestion() {
+  if (!current) { generate(); return; }
+  let m = prompt('Enter marks for your question: 1, 2 or 4', '1');
+  if (m === null) return;
+  m = Number(m);
+  if (![1, 2, 4].includes(m)) { alert('Please enter only 1, 2 or 4 marks.'); return; }
+  let q = prompt('Type your question:');
+  if (!q || !q.trim()) return;
+  let target = m === 1 ? document.getElementById('partA') : m === 2 ? document.getElementById('partB') : document.getElementById('partC');
+  let li = document.createElement('li');
+  li.className = 'paper-question';
+  li.dataset.mark = m;
+  li.contentEditable = 'true';
+  li.innerHTML = q.trim() + ' <span class="qmark">[' + m + ' Mark' + (m > 1 ? 's' : '') + ']</span>';
+  target.appendChild(li);
+  updateTotal();
+}
+
+function toggleAnswers() {
+  let x = document.getElementById('answerSection');
+  if (x) x.style.display = x.style.display === 'block' ? 'none' : 'block';
+}
+
+document.getElementById('includeAnswers').onchange = e => {
+  let x = document.getElementById('answerSection');
+  if (x) x.classList.toggle('print-with-answers', e.target.checked);
+};
+
+function resetAll() { location.reload(); }
+</script>
+</body>
+</html>
